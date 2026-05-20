@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "PostGen AI"
+version = "1.0.0"
+id = "artifacts/postgen-ai"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22804
+
+[services.development]
+run = "pnpm --filter @workspace/postgen-ai run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/postgen-ai", "run", "build" ]
+publicDir = "artifacts/postgen-ai/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22804"
+BASE_PATH = "/"
